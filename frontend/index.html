@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌍 Language Translator</h1>
+            <p class="subtitle">Translate text instantly across multiple languages</p>
+        </header>
+
+        <!-- Main Translation Card -->
+        <div class="translation-card">
+            <!-- Language Selection Row -->
+            <div class="language-row">
+                <div class="language-group">
+                    <label for="sourceLang" class="label">Source Language</label>
+                    <select id="sourceLang" class="select-input">
+                        <option value="">Select Language</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Spanish">Spanish</option>
+                    </select>
+                </div>
+
+                <div class="swap-btn-container">
+                    <button id="swapBtn" class="swap-btn" title="Swap Languages">
+                        ⇅
+                    </button>
+                </div>
+
+                <div class="language-group">
+                    <label for="targetLang" class="label">Target Language</label>
+                    <select id="targetLang" class="select-input">
+                        <option value="">Select Language</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Spanish">Spanish</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Text Input and Output Row -->
+            <div class="content-row">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <label for="inputText" class="label">Text to Translate</label>
+                    <textarea
+                        id="inputText"
+                        class="textarea"
+                        placeholder="Enter the text you want to translate..."
+                        rows="8"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 5000 characters
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="output-section">
+                    <label for="outputText" class="label">Translated Text</label>
+                    <div class="output-container">
+                        <textarea
+                            id="outputText"
+                            class="textarea output-textarea"
+                            placeholder="Translated text will appear here..."
+                            rows="8"
+                            readonly
+                        ></textarea>
+                    </div>
+
+                    <!-- Output Button Container -->
+                    <div class="output-buttons">
+                        <button id="copyBtn" class="btn btn-secondary" title="Copy to Clipboard">
+                            📋 Copy
+                        </button>
+                        <button id="speakBtn" class="btn btn-secondary" title="Read Aloud">
+                            🔊 Speak
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-container">
+                <button id="translateBtn" class="btn btn-primary">
+                    <span class="btn-text">Translate</span>
+                    <span class="loading-spinner" id="loadingSpinner"></span>
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    🗑️ Clear
+                </button>
+            </div>
+
+            <!-- Loading Spinner (Hidden by default) -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <p>Translating...</p>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="messageContainer" class="message-container"></div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3>✨ Features</h3>
+            <ul>
+                <li>✅ Instant translation using LibreTranslate API</li>
+                <li>✅ Support for 9 languages</li>
+                <li>✅ Copy translated text to clipboard</li>
+                <li>✅ Text-to-speech functionality</li>
+                <li>✅ Clean, responsive design</li>
+                <li>✅ Real-time character count</li>
+                <li>✅ Swap languages with one click</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
